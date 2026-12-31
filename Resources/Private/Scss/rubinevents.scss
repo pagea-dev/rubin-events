@@ -68,6 +68,7 @@ $coWhite:             #fbfaf5;
 
                 .event-inner {
                     height: 100%;
+                    box-sizing: border-box; // sites without Bootstrap have no global reset
                     background: white;
                     padding: 24px;
                     color: $coBlack;

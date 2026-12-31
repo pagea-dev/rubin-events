@@ -5740,6 +5740,7 @@
 }
 .rubin-events .view-list .multislider .item .event-inner {
   height: 100%;
+  box-sizing: border-box;
   background: white;
   padding: 24px;
   color: #161a1c;
