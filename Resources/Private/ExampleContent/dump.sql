@@ -49,25 +49,25 @@ VALUES (###PID###, UNIX_TIMESTAMP(), UNIX_TIMESTAMP(), 'example.lindqvist', '!',
 -- -----------------------------------------------------------------------------------------------
 
 INSERT INTO sys_file_reference (pid, tstamp, crdate, uid_local, uid_foreign, tablenames, fieldname, sorting_foreign)
-VALUES (###PID###, UNIX_TIMESTAMP(), UNIX_TIMESTAMP(), ###FILE:person1.webp###, ###FEUSER:example.reinhardt###, 'fe_users', 'image', 1);
+VALUES (###PID###, UNIX_TIMESTAMP(), UNIX_TIMESTAMP(), ###FILE:person1.jpg###, ###FEUSER:example.reinhardt###, 'fe_users', 'image', 1);
 
 INSERT INTO sys_file_reference (pid, tstamp, crdate, uid_local, uid_foreign, tablenames, fieldname, sorting_foreign)
-VALUES (###PID###, UNIX_TIMESTAMP(), UNIX_TIMESTAMP(), ###FILE:person2.webp###, ###FEUSER:example.kowalski###, 'fe_users', 'image', 1);
+VALUES (###PID###, UNIX_TIMESTAMP(), UNIX_TIMESTAMP(), ###FILE:person2.jpg###, ###FEUSER:example.kowalski###, 'fe_users', 'image', 1);
 
 INSERT INTO sys_file_reference (pid, tstamp, crdate, uid_local, uid_foreign, tablenames, fieldname, sorting_foreign)
-VALUES (###PID###, UNIX_TIMESTAMP(), UNIX_TIMESTAMP(), ###FILE:person3.webp###, ###FEUSER:example.voss###, 'fe_users', 'image', 1);
+VALUES (###PID###, UNIX_TIMESTAMP(), UNIX_TIMESTAMP(), ###FILE:person3.jpg###, ###FEUSER:example.voss###, 'fe_users', 'image', 1);
 
 INSERT INTO sys_file_reference (pid, tstamp, crdate, uid_local, uid_foreign, tablenames, fieldname, sorting_foreign)
-VALUES (###PID###, UNIX_TIMESTAMP(), UNIX_TIMESTAMP(), ###FILE:person4.webp###, ###FEUSER:example.muehlbach###, 'fe_users', 'image', 1);
+VALUES (###PID###, UNIX_TIMESTAMP(), UNIX_TIMESTAMP(), ###FILE:person4.jpg###, ###FEUSER:example.muehlbach###, 'fe_users', 'image', 1);
 
 INSERT INTO sys_file_reference (pid, tstamp, crdate, uid_local, uid_foreign, tablenames, fieldname, sorting_foreign)
-VALUES (###PID###, UNIX_TIMESTAMP(), UNIX_TIMESTAMP(), ###FILE:person5.webp###, ###FEUSER:example.sarikaya###, 'fe_users', 'image', 1);
+VALUES (###PID###, UNIX_TIMESTAMP(), UNIX_TIMESTAMP(), ###FILE:person5.jpg###, ###FEUSER:example.sarikaya###, 'fe_users', 'image', 1);
 
 INSERT INTO sys_file_reference (pid, tstamp, crdate, uid_local, uid_foreign, tablenames, fieldname, sorting_foreign)
-VALUES (###PID###, UNIX_TIMESTAMP(), UNIX_TIMESTAMP(), ###FILE:person6.webp###, ###FEUSER:example.otterbein###, 'fe_users', 'image', 1);
+VALUES (###PID###, UNIX_TIMESTAMP(), UNIX_TIMESTAMP(), ###FILE:person6.jpg###, ###FEUSER:example.otterbein###, 'fe_users', 'image', 1);
 
 INSERT INTO sys_file_reference (pid, tstamp, crdate, uid_local, uid_foreign, tablenames, fieldname, sorting_foreign)
-VALUES (###PID###, UNIX_TIMESTAMP(), UNIX_TIMESTAMP(), ###FILE:person7.webp###, ###FEUSER:example.lindqvist###, 'fe_users', 'image', 1);
+VALUES (###PID###, UNIX_TIMESTAMP(), UNIX_TIMESTAMP(), ###FILE:person7.jpg###, ###FEUSER:example.lindqvist###, 'fe_users', 'image', 1);
 
 -- -----------------------------------------------------------------------------------------------
 -- Events — three past, one today, four upcoming

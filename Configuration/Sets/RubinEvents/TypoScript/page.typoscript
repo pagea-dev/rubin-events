@@ -2,10 +2,9 @@ page {
 
     includeCSS {
 
-        rubinevents = EXT:rubin_events/Resources/Private/Scss/rubinevents.scss
-        rubinevents.outputfile = EXT:rubin_events/Resources/Public/Css/rubinevents.css
-        rubinevents.outputStyle = expanded
-        rubinevents.sourceMap = true
+        # Compiled from Resources/Private/Scss/rubinevents.scss, rebuild it after changing the SCSS:
+        # npx sass --no-source-map Resources/Private/Scss/rubinevents.scss Resources/Public/Css/rubinevents.css
+        rubinevents = EXT:rubin_events/Resources/Public/Css/rubinevents.css
     }
 
 }

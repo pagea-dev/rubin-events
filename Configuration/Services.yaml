@@ -9,6 +9,12 @@ services:
     exclude:
       - '../Classes/Domain/Model/*'
 
+  # Tag instead of the AsEventListener attribute, which does not exist in TYPO3 v12
+  PageaDev\RubinEvents\Backend\ModuleIndicator:
+    tags:
+      - name: event.listener
+        identifier: 'rubin-events/module-indicator'
+
   PageaDev\RubinEvents\Widget\CreateEventButtonProvider: ~
 
   dashboard.widget.rubinEventsEventList:

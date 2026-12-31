@@ -9,7 +9,7 @@ use PageaDev\RubinEvents\Controller\Backend\EventModuleController;
  *
  * Uses the route based registration (`routes` instead of `controllerActions`), which keeps the
  * controller a plain PSR-15 style class instead of an Extbase one. That is the registration form
- * TYPO3 v13 and v14 have in common.
+ * TYPO3 v12, v13 and v14 have in common.
  */
 return [
     'web_rubinevents' => [

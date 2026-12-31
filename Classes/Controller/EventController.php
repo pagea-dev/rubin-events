@@ -70,7 +70,10 @@ class EventController extends ActionController
             return $listPid;
         }
 
-        return (int)($this->request->getAttribute('frontend.page.information')?->getId() ?? 0);
+        // The page information attribute only exists since TYPO3 v13
+        return (int)($this->request->getAttribute('frontend.page.information')?->getId()
+            ?? $this->request->getAttribute('routing')?->getPageId()
+            ?? 0);
     }
 
 

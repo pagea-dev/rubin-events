@@ -7,18 +7,21 @@ namespace PageaDev\RubinEvents\Widget;
 use PageaDev\RubinEvents\Domain\Repository\EventRepository;
 use TYPO3\CMS\Dashboard\Widgets\ButtonProviderInterface;
 
-use TYPO3\CMS\Core\View\ViewFactoryData;
-use TYPO3\CMS\Core\View\ViewFactoryInterface;
+use Psr\Http\Message\ServerRequestInterface;
+use TYPO3\CMS\Backend\View\BackendViewFactory;
+use TYPO3\CMS\Dashboard\Widgets\RequestAwareWidgetInterface;
 use TYPO3\CMS\Dashboard\Widgets\WidgetConfigurationInterface;
 use TYPO3\CMS\Dashboard\Widgets\WidgetInterface;
 use TYPO3\CMS\Extbase\Persistence\QueryInterface;
 
-final class EventListWidget implements WidgetInterface
+final class EventListWidget implements WidgetInterface, RequestAwareWidgetInterface
 {
+    private ServerRequestInterface $request;
+
     public function __construct(
         private readonly WidgetConfigurationInterface $configuration,
         private readonly EventRepository $eventRepository,
-        private readonly ViewFactoryInterface $viewFactory,
+        private readonly BackendViewFactory $backendViewFactory,
         private readonly ButtonProviderInterface $buttonProvider,
         private readonly array $options = []
     ) {}
@@ -50,22 +53,20 @@ final class EventListWidget implements WidgetInterface
         // find next upcoming event for bold marking
         $nextEvent = $future[0] ?? null;
 
-        $view = $this->viewFactory->create(
-            new ViewFactoryData(
-                templateRootPaths: ['EXT:rubin_events/Resources/Private/Templates/'],
-                partialRootPaths: [
-                    'EXT:dashboard/Resources/Private/Partials/',
-                    'EXT:rubin_events/Resources/Private/Partials/',
-                ],
-                layoutRootPaths: ['EXT:dashboard/Resources/Private/Layouts/'],
-            )
-        );
+        $view = $this->backendViewFactory->create($this->request, ['typo3/cms-dashboard', 'pagea-dev/rubin-events']);
 
+        // The v12 widget layout prints the title from it
+        $view->assign('configuration', $this->configuration);
         $view->assign('button', $this->buttonProvider);
         $view->assign('events', array_merge($past, $future));
         $view->assign('nextEvent', $nextEvent);
 
         return $view->render('Widget/EventList');
+    }
+
+    public function setRequest(ServerRequestInterface $request): void
+    {
+        $this->request = $request;
     }
 
     public function getOptions(): array
