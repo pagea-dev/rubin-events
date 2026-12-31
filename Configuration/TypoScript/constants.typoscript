@@ -1,0 +1,10 @@
+# Same defaults as Configuration/Sets/RubinEvents/settings.definitions.yaml, for TYPO3 v12 which has no site sets
+rubinevents {
+    templateRootPath = EXT:rubin_events/Resources/Private/Templates/
+    partialRootPath = EXT:rubin_events/Resources/Private/Partials/
+    layoutRootPath = EXT:rubin_events/Resources/Private/Layouts/
+    templateRootPathOverride =
+    partialRootPathOverride =
+    layoutRootPathOverride =
+    storagePid = 0
+}

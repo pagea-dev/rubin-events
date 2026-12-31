@@ -1,6 +1,7 @@
 <div align="center">
   
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20this%20project-FF5E5B?logo=kofi&logoColor=white)](https://ko-fi.com/pageadev)
+[![TYPO3 12.4](https://img.shields.io/badge/TYPO3-12.4-ff8700?maxAge=3600&logo=typo3)](https://get.typo3.org/)
 [![TYPO3 13.4](https://img.shields.io/badge/TYPO3-13.4-ff8700?maxAge=3600&logo=typo3)](https://get.typo3.org/)
 [![TYPO3 14.3](https://img.shields.io/badge/TYPO3-14.3-ff8700?maxAge=3600&logo=typo3)](https://get.typo3.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
@@ -12,7 +13,7 @@
 Rubin Events is a lightweight yet powerful TYPO3 extension for creating, managing and presenting
 events. It ships with an editor-friendly backend module, a built-in map picker (OpenStreetMap /
 Leaflet) for event locations, and flexible frontend output as list, slider or archive. Built for
-TYPO3 v13 and v14 on PHP 8.1+, following current Extbase best practices — no legacy code, no
+TYPO3 v12, v13 and v14 on PHP 8.1+, following current Extbase best practices — no legacy code, no
 unnecessary dependencies.<br><br>
 
 ### ☕ Using the extension commercially?
@@ -57,7 +58,7 @@ Support the development and keep the updates coming. Even 1€ helps :)
 
 | Component | Version |
 |---|---|
-| TYPO3 | `^13.4 \|\| ^14.0` |
+| TYPO3 | `^12.4 \|\| ^13.4 \|\| ^14.0` |
 | PHP | ^8.1 |
 | fe_users | Included with TYPO3 core |
 
@@ -104,6 +105,10 @@ dependencies:
 ```
 
 Alternatively, add it in the TYPO3 backend under **Site Management → Sites → [Edit site] → Sets**.
+
+**TYPO3 v12** has no site sets. Include the static template **Rubin Events** in your TypoScript record
+instead (**Site Management → TypoScript → Edit TypoScript Record → Advanced Options → Include static
+template**). The plugins show up in the content element wizard on their own.
 
 ### 2. Create a storage folder
 
@@ -326,6 +331,8 @@ rubinevents.partialRootPathOverride:  'EXT:my_extension/Resources/Private/Partia
 rubinevents.layoutRootPathOverride:   'EXT:my_extension/Resources/Private/Layouts/RubinEvents/'
 ```
 
+On TYPO3 v12, set the same keys as TypoScript constants in your TypoScript record.
+
 Empty values (default) mean the extension's own templates are used.
 
 **Available templates:**
@@ -492,7 +499,7 @@ added. Delete that page — the subtree goes with it — to import again.
 The module is registered through `Configuration/Backend/Modules.php` using the route form
 (`routes` → controller method) rather than Extbase `controllerActions`, and the controller is a plain
 backend controller. Registration, `ModuleTemplateFactory`, `ButtonBar` and the `Module` Fluid layout
-work the same way in TYPO3 v13 and v14, so the module needs no version switches.
+work the same way in TYPO3 v12, v13 and v14. The only version switch is the icon size.
 
 </details>
 

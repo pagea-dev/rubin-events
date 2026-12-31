@@ -23,6 +23,7 @@ use TYPO3\CMS\Backend\Routing\UriBuilder;
 use TYPO3\CMS\Backend\Template\Components\ButtonBar;
 use TYPO3\CMS\Backend\Template\ModuleTemplateFactory;
 use TYPO3\CMS\Core\Http\RedirectResponse;
+use TYPO3\CMS\Core\Imaging\Icon;
 use TYPO3\CMS\Core\Imaging\IconFactory;
 use TYPO3\CMS\Core\Imaging\IconSize;
 use TYPO3\CMS\Core\Localization\LanguageService;
@@ -37,7 +38,7 @@ use TYPO3\CMS\Extbase\Persistence\QueryInterface;
  *
  * Deliberately a plain backend controller instead of an Extbase one: the module APIs used here
  * (ModuleTemplateFactory, ButtonBar, the route based module registration) are identical in
- * TYPO3 v13 and v14, so the module does not need version switches.
+ * TYPO3 v12, v13 and v14. The only version switch needed is the icon size, see smallIcon().
  */
 #[AsController]
 final class EventModuleController
@@ -173,7 +174,7 @@ final class EventModuleController
                 ->setHref($this->buildNewRecordUrl($returnUrl))
                 ->setTitle($languageService->sL(self::LL . 'module.button.new'))
                 ->setShowLabelText(true)
-                ->setIcon($this->iconFactory->getIcon('actions-plus', IconSize::SMALL));
+                ->setIcon($this->smallIcon('actions-plus'));
 
             $buttonBar->addButton($newButton, ButtonBar::BUTTON_POSITION_LEFT);
         }
@@ -185,7 +186,7 @@ final class EventModuleController
             ->setHref((string)$this->uriBuilder->buildUriFromRoute('web_rubinevents', ['action' => 'importPageTree']))
             ->setTitle($languageService->sL(self::LL . 'module.button.importPageTree'))
             ->setShowLabelText(true)
-            ->setIcon($this->iconFactory->getIcon('actions-pagetree', IconSize::SMALL));
+            ->setIcon($this->smallIcon('actions-pagetree'));
 
         $buttonBar->addButton($pageTreeButton, ButtonBar::BUTTON_POSITION_RIGHT);
 
@@ -193,7 +194,7 @@ final class EventModuleController
             ->setHref((string)$this->uriBuilder->buildUriFromRoute('web_rubinevents', ['action' => 'importExamples']))
             ->setTitle($languageService->sL(self::LL . 'module.button.importExamples'))
             ->setShowLabelText(true)
-            ->setIcon($this->iconFactory->getIcon('actions-download', IconSize::SMALL));
+            ->setIcon($this->smallIcon('actions-download'));
 
         $buttonBar->addButton($importButton, ButtonBar::BUTTON_POSITION_RIGHT);
 
@@ -344,6 +345,14 @@ final class EventModuleController
     private function backendLanguage(): ?string
     {
         return $this->getLanguageService()->getLocale()?->getLanguageCode();
+    }
+
+    /**
+     * The IconSize enum only exists since TYPO3 v13, v12 takes the plain string.
+     */
+    private function smallIcon(string $identifier): Icon
+    {
+        return $this->iconFactory->getIcon($identifier, enum_exists(IconSize::class) ? IconSize::SMALL : 'small');
     }
 
     private function getLanguageService(): LanguageService

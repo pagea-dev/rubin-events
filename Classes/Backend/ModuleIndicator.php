@@ -13,7 +13,6 @@ namespace PageaDev\RubinEvents\Backend;
 
 use PageaDev\RubinEvents\Service\ConfigurationCheck;
 use TYPO3\CMS\Backend\Module\BeforeModuleCreationEvent;
-use TYPO3\CMS\Core\Attribute\AsEventListener;
 
 /**
  * Marks the Web > Events entry in the module menu while the extension configuration is not usable.
@@ -25,7 +24,6 @@ use TYPO3\CMS\Core\Attribute\AsEventListener;
  * icon when the module menu is collapsed, the title when it is not. The hover text names the state
  * so it is clear whether some or all settings are the problem.
  */
-#[AsEventListener(identifier: 'rubin-events/module-indicator')]
 final class ModuleIndicator
 {
     private const MODULE = 'web_rubinevents';

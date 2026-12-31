@@ -1,0 +1,4 @@
+# TYPO3 v12 has no site sets and does not add plugins to the content element wizard on its own
+[!compatVersion("13.0")]
+@import 'EXT:rubin_events/Configuration/Sets/RubinEvents/page.tsconfig'
+[global]

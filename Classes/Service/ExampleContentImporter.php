@@ -15,7 +15,6 @@ use TYPO3\CMS\Core\Database\Connection;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\Database\ReferenceIndex;
 use TYPO3\CMS\Core\DataHandling\DataHandler;
-use TYPO3\CMS\Core\Resource\Enum\DuplicationBehavior;
 use TYPO3\CMS\Core\Resource\StorageRepository;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 
@@ -171,7 +170,7 @@ final class ExampleContentImporter
             // extension's own ExampleContent folder
             $file = $folder->hasFile($name)
                 ? $folder->getFile($name)
-                : $storage->addFile($path, $folder, $name, DuplicationBehavior::REPLACE, false);
+                : $storage->addFile($path, $folder, $name, removeOriginal: false);
 
             $files[$name] = $file->getUid();
         }
